@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product Listings — Filter & Sort</title>
+
+<style>
+body{
+  font-family: Poppins, sans-serif;
+  margin:0;
+  background:#eef2f7;
+  color:#1a1d29;
+}
+
+.wrap{
+  max-width:1100px;
+  margin:30px auto;
+  padding:18px;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.card{
+  background:#ffffff;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #d8dde6;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:12px;
+}
+
+.product{
+  background:#fff;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #dfe3eb;
+  transition:0.2s;
+}
+.product:hover{
+  transform: translateY(-3px);
+  box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+
+label{font-size:14px;}
+select,input[type=range]{padding:8px;border-radius:8px;border:1px solid #d8dde6;}
+
+.muted{color:#6b7280;font-size:13px}
+
+@media(max-width:900px){
+  .products{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:560px){
+  .products{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+<h1>Product List</h1>
+<div class="muted">Filter and Sort Items</div>
+</header>
+
+<div class="controls">
+
+<div class="card">
+<label>Category</label><br>
+<select id="filter-category">
+<option value="all">All</option>
+</select>
+</div>
+
+<div class="card">
+<label>Max price: <span id="price-label"></span></label><br>
+<input type="range" id="filter-price" min="0" max="100" value="100">
+</div>
+
+<div class="card">
+<label>Sort</label><br>
+<select id="sort-by">
+<option value="default">Default</option>
+<option value="price-asc">Price: Low → High</option>
+<option value="price-desc">Price: High → Low</option>
+<option value="rating-desc">Rating: High → Low</option>
+</select>
+</div>
+
+<div style="align-self:center;">
+<button id="reset" style="padding:8px 12px;border:none;border-radius:8px;background:#0ea5a4;color:white;cursor:pointer;">Reset</button>
+</div>
+
+</div>
+
+<div id="product-count" class="muted">0 products</div>
+
+<div class="products" id="products"></div>
+
+</div>
+
+<script>
+const PRODUCTS = [
+{id:1,name:'Wireless Headphones',category:'Electronics',price:79,rating:4.5},
+{id:2,name:'Running Shoes',category:'Footwear',price:59,rating:4.1},
+{id:3,name:'Smart Watch',category:'Electronics',price:149,rating:4.7},
+{id:4,name:'Leather Wallet',category:'Accessories',price:39,rating:4.0},
+{id:5,name:'Sunglasses',category:'Accessories',price:25,rating:3.9},
+{id:6,name:'Backpack',category:'Accessories',price:69,rating:4.3},
+{id:7,name:'Formal Shoes',category:'Footwear',price:89,rating:4.2},
+{id:8,name:'Bluetooth Speaker',category:'Electronics',price:99,rating:4.6},
+{id:9,name:'Yoga Mat',category:'Fitness',price:29,rating:4.0}
+];
+
+const catEl = document.getElementById('filter-category');
+const priceEl = document.getElementById('filter-price');
+const priceLabel = document.getElementById('price-label');
+const sortEl = document.getElementById('sort-by');
+const productsEl = document.getElementById('products');
+const countEl = document.getElementById('product-count');
+const resetBtn = document.getElementById('reset');
+
+// Load unique categories
+[...new Set(PRODUCTS.map(p=>p.category))].forEach(c=>{
+  const opt=document.createElement("option");
+  opt.value=c;
+  opt.textContent=c;
+  catEl.appendChild(opt);
+});
+
+// Set price limits
+const maxPrice = Math.max(...PRODUCTS.map(p=>p.price));
+priceEl.max = Math.ceil(maxPrice / 10) * 10;
+priceEl.value = priceEl.max;
+priceLabel.textContent = priceEl.value;
+
+function render(list){
+  productsEl.innerHTML="";
+  list.forEach(p=>{
+    productsEl.innerHTML+=`
+    <div class="product">
+      <div style="font-weight:700">${p.name}</div>
+      <div class="muted">${p.category} • ₹${p.price}</div>
+      <div style="margin-top:6px;">⭐ Rating: ${p.rating}</div>
+    </div>
+    `;
+  });
+  countEl.textContent = list.length + (list.length===1 ? " product" : " products");
+}
+
+function applyFiltersAndSort(){
+  const price = Number(priceEl.value);
+  const category = catEl.value;
+
+  let list = PRODUCTS.filter(p=>p.price<=price && (category==="all" || p.category===category));
+
+  switch(sortEl.value){
+    case "price-asc": list.sort((a,b)=>a.price-b.price); break;
+    case "price-desc": list.sort((a,b)=>b.price-a.price); break;
+    case "rating-desc": list.sort((a,b)=>b.rating-a.rating); break;
+  }
+
+  render(list);
+}
+
+// Event Listeners
+catEl.addEventListener("change", applyFiltersAndSort);
+priceEl.addEventListener("input", ()=>{ priceLabel.textContent = priceEl.value; applyFiltersAndSort(); });
+sortEl.addEventListener("change", applyFiltersAndSort);
+resetBtn.addEventListener("click", ()=>{
+  catEl.value="all";
+  priceEl.value=priceEl.max;
+  priceLabel.textContent=priceEl.value;
+  sortEl.value="default";
+  applyFiltersAndSort();
+});
+
+applyFiltersAndSort();
+</script>
+
+</body>
+</html>

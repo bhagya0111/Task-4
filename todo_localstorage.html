@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To-Do List</title>
+<style>
+body{background:#f4f6fa;font-family:poppins;margin:0;display:flex;justify-content:center;align-items:center;height:100vh;}
+.app{background:#fff;width:400px;padding:18px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+ul{list-style:none;padding:0;margin-top:10px;}
+li{padding:8px;border:1px solid #e1e1e1;border-radius:8px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;}
+button{cursor:pointer;}
+.edit-btn,.delete-btn{padding:6px 8px;border:none;border-radius:6px;}
+.edit-btn{background:#0ea5a4;color:white;}
+.delete-btn{background:#e63946;color:white;}
+</style>
+</head>
+<body>
+<div class="app">
+<h2>To-Do List</h2>
+
+<input id="task" placeholder="Add task" style="width:70%;padding:8px;border-radius:6px;">
+<button onclick="addTask()" style="padding:8px;">Add</button>
+
+<ul id="list"></ul>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("todos") || "[]");
+
+function render(){
+ list.innerHTML="";
+ tasks.forEach((t,i)=>{
+  list.innerHTML+=`
+  <li>
+    <span>${t}</span>
+    <div>
+      <button class="edit-btn" onclick="editTask(${i})">Edit</button>
+      <button class="delete-btn" onclick="deleteTask(${i})">Delete</button>
+    </div>
+  </li>`;
+ })
+ localStorage.setItem("todos",JSON.stringify(tasks));
+}
+
+function addTask(){
+ let t=task.value.trim();
+ if(!t) return;
+ tasks.push(t);
+ task.value="";
+ render();
+}
+
+function editTask(i){
+ let updated=prompt("Edit Task",tasks[i]);
+ if(updated!==null){
+   tasks[i]=updated;
+   render();
+ }
+}
+
+function deleteTask(i){
+ tasks.splice(i,1);
+ render();
+}
+
+render();
+</script>
+</body>
+</html>

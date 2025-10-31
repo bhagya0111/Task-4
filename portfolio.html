@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhagya D J - Portfolio</title>
+
+<style>
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --text:#1a1d29;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+}
+
+body{
+  margin:0;
+  font-family: Poppins, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header{
+  background: var(--card);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 28px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+}
+
+nav a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+nav a:hover{color:var(--accent);}
+
+.container{max-width:1050px;margin:auto;padding:20px;}
+
+.section-title{
+  font-size:1.7rem;
+  margin:30px 0 12px;
+  border-left:4px solid var(--accent);
+  padding-left:10px;
+}
+
+/* Hero */
+.hero{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:20px;
+}
+.hero-info p{color:var(--muted);}
+
+/* Cards */
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+
+ul{padding-left:18px;color:var(--muted);}
+
+/* Contact */
+.contact-box input, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+  margin-top:6px;
+}
+button{
+  margin-top:10px;
+  padding:10px 14px;
+  background:var(--accent);
+  border:none;
+  border-radius:8px;
+  color:white;
+  cursor:pointer;
+}
+button:hover{opacity:.9;}
+
+footer{text-align:center;color:var(--muted);padding:30px;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Bhagya D J</h2>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<section class="hero">
+  <div class="hero-info">
+    <h1>Hello, I'm <span style="color:var(--accent)">Bhagya</span> 👋</h1>
+    <p>Motivated Computer Science & Design student passionate about Web Development, UI/UX, and building real-world solutions.</p>
+
+    <p><b>Bangalore, India</b></p>
+    <p>📧 <b>Email:</b> bhagyadjbhagyadj@gmail.com</p>
+    <p>📱 <b>Phone:</b> +91 7204298297</p>
+    <p>🔗 <a href="https://linkedin.com/in/bhagya-dj" target="_blank">LinkedIn</a> | <a href="https://github.com/bhagya0111" target="_blank">GitHub</a></p>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="card">
+    Passionate about creating efficient web applications and solving real-world problems with clean UI and structured backend logic.
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="card">
+    <b>Programming:</b> Java, SQL, HTML, CSS, JavaScript, UI/UX <br><br>
+    <b>Frameworks:</b> Spring Boot, React <br><br>
+    <b>Database & Tools:</b> MySQL, PostgreSQL, Postman
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title">Work Experience</h2>
+  <div class="card">
+    <h3>Web Development Intern — Apex Planet Software Pvt. Ltd</h3>
+    <p><i>Oct 2025 – Nov 2025 | Bengaluru</i></p>
+    <ul>
+      <li>Built responsive web interfaces using HTML, CSS, JavaScript.</li>
+      <li>Implemented interactive UI components and improved performance.</li>
+      <li>Collaborated with developers for version control and debugging.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+
+  <div class="card">
+    <h3>Fake Review Detection System</h3>
+    <p>Python, Flask, Machine Learning, NLP</p>
+  </div>
+
+  <div class="card">
+    <h3>Java Application Development</h3>
+    <p>Core Java, OOPs, Data Structures</p>
+  </div>
+
+  <div class="card">
+    <h3>Web Development Projects</h3>
+    <p>HTML, CSS, JavaScript</p>
+  </div>
+
+</section>
+
+<!-- ✅ UPDATED CONTACT SECTION -->
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+
+  <div class="card contact-box">
+    <input id="contact-name" placeholder="Your Name">
+    <input id="contact-email" placeholder="Your Email">
+    <textarea id="contact-msg" rows="4" placeholder="Message"></textarea>
+
+    <button id="send-btn">Send</button>
+
+    <p id="contact-status" style="margin-top:10px; font-size:14px; color:#6b7280;"></p>
+  </div>
+</section>
+
+<footer>
+  © 2025 Bhagya D J — Portfolio
+</footer>
+
+</div>
+
+<script>
+document.getElementById("send-btn").addEventListener("click", function() {
+
+  let name = document.getElementById("contact-name").value.trim();
+  let email = document.getElementById("contact-email").value.trim();
+  let msg = document.getElementById("contact-msg").value.trim();
+  let status = document.getElementById("contact-status");
+
+  if(name === "" || email === "" || msg === ""){
+    status.style.color = "#e63946"; // red
+    status.textContent = "Please fill all fields.";
+    return;
+  }
+
+  status.style.color = "#0ea5a4"; // green
+  status.textContent = "Message Sent!";
+
+  document.getElementById("contact-name").value = "";
+  document.getElementById("contact-email").value = "";
+  document.getElementById("contact-msg").value = "";
+});
+</script>
+
+</body>
+</html>
